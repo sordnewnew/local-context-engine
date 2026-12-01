@@ -1,0 +1,269 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mycontext.local/candidate.schema.json",
+  "title": "My Context 待审候选批次 v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "batch_id",
+    "package_id",
+    "candidates",
+    "relations",
+    "conflicts",
+    "unresolved_questions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "batch_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "package_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type",
+          "title",
+          "status",
+          "evidence_type",
+          "body",
+          "sources",
+          "related_ids",
+          "conflicts",
+          "unresolved_questions"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "enum": [
+              "knowledge",
+              "idea",
+              "profile",
+              "project",
+              "topic"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "const": "pending"
+          },
+          "evidence_type": {
+            "enum": [
+              "explicit_fact",
+              "confirmed_conclusion",
+              "observation",
+              "inference",
+              "proposal",
+              "open_question",
+              "idea",
+              "decision",
+              "state_change"
+            ]
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "message_id",
+                "quote"
+              ],
+              "properties": {
+                "message_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "related_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "target_entry_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "conflicts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "unresolved_questions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "event_time": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "明确事件的真实ISO时间；未知留null。不得用条目生成时间代替。"
+          },
+          "event_type": {
+            "enum": [
+              "proposed",
+              "evaluated",
+              "extended",
+              "refined",
+              "rejected",
+              "decided",
+              "implemented",
+              "paused",
+              "recalled",
+              "unknown"
+            ]
+          }
+        }
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "from_id",
+          "to_id",
+          "relation",
+          "sources",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "from_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relation": {
+            "enum": [
+              "duplicate_of",
+              "extends",
+              "refines",
+              "supersedes",
+              "rejected_in_favor_of",
+              "contradicts",
+              "related_to"
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["message_id", "quote"],
+                  "properties": {
+                    "message_id": {"type": "string", "minLength": 1},
+                    "quote": {"type": "string", "minLength": 1, "pattern": "\\S"}
+                  }
+                }
+              ]
+            }
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "pattern": "\\S"
+          },
+          "status": {
+            "const": "pending"
+          }
+        }
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unresolved_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "message_reviews": {
+      "type": "array",
+      "description": "可选的逐消息覆盖建议；采纳后仅落实选中消息的对应判断。遗漏消息保持未覆盖。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "message_id",
+          "disposition",
+          "rationale"
+        ],
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "disposition": {
+            "enum": [
+              "archived",
+              "no_archive",
+              "pending"
+            ]
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

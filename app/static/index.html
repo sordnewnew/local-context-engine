@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>My Context</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#search"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 4h9a2 2 0 0 1 2 2v11"/><rect x="4" y="7" width="12" height="14" rx="2"/><path d="M7.5 11h5M7.5 15h5"/></svg></span><span>My Context</span></a>
+    <nav aria-label="主导航">
+      <a href="#search" data-page="search"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg><span>搜索</span></a>
+      <a href="#imports" data-page="imports"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 13V4h8v9M4 11v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8M4 13h4l2 3h4l2-3h4"/><path d="M10.5 7h3M10.5 10h3"/></svg><span>导入</span></a>
+      <a href="#reviews" data-page="reviews"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m8 8 1.5 1.5L13 6M8 14h8M8 18h5"/></svg><span>整理聊天</span></a>
+      <a href="#topics" data-page="topics"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="12" cy="18" r="3"/><path d="M10 7h4M8.5 9.6l2 5.5M15.5 9.6l-2 5.5"/></svg><span>主题</span></a>
+      <a href="#inbox" data-page="inbox"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 13 2-8h12l2 8v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-6ZM4 13h5l1.5 3h3l1.5-3h5"/></svg><span>待你确认</span></a>
+      <a href="#knowledge" data-page="knowledge"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v15M12 6C9 3.5 5.5 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-2.5-1-6-1.5-9 1Z"/></svg><span>笔记</span></a>
+    </nav>
+    <div class="side-bottom"><a href="#settings" data-page="settings"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4v4M5 14v6M12 4v9M12 19v1M19 4v1M19 11v9"/><circle cx="5" cy="11" r="3"/><circle cx="12" cy="16" r="3"/><circle cx="19" cy="8" r="3"/></svg><span>设置</span></a></div>
+  </aside>
+  <main>
+    <div id="notice" role="status" hidden></div>
+    <div id="content"><p class="loading">加载中…</p></div>
+  </main>
+  <dialog id="modal">
+    <button class="close" aria-label="关闭">×</button>
+    <div id="modal-content"></div>
+  </dialog>
+</body>
+</html>
